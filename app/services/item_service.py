@@ -1,25 +1,24 @@
-from app.models.item_model import Item
-from app.repositories.item_repository import *
-from typing import Optional,Field
+from sqlalchemy.orm import Session
 
-def create_item_service(item:Item):
-    data = {
-        "name":item.name,
-        "price":item.price,
-        "quantity":item.quantity,
-        "description":Optional[item.description]
+from app.repositories.item_repository import (
+    create_item,
+    get_items,
+    update_item,
+    delete_item,
+)
 
-    }
-    return create_item(data)
 
-def get_items_service():
-    return get_items()
+def create_item_service(db: Session, item_data: dict):
+    return create_item(db, item_data)
 
-def update_item_service(item_id:str,item:Item):
-    return update_item(item_id,item)
 
-def delete_item_service(item_id:str):
-    return delete_item(item_id)
+def get_items_service(db: Session):
+    return get_items(db)
 
-    
 
+def update_item_service(db: Session, item_id: str, item_data: dict):
+    return update_item(db, item_id, item_data)
+
+
+def delete_item_service(db: Session, item_id: str):
+    return delete_item(db, item_id)
